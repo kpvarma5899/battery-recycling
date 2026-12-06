@@ -3,47 +3,587 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hyderabad battery recycling research</title>
+  <title>Hydromet plant: black mass to nickel, cobalt and lithium salts</title>
   <style>
-    :root { color-scheme: light; }
-    body { margin: 0; font: 16px/1.5 Georgia, "Times New Roman", serif; color: #1a1a1a; background: #f7f5f2; }
-    main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-    h1 { font-size: 1.85rem; line-height: 1.2; margin: 0 0 0.5rem; }
-    h2 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
-    p, li { margin: 0.4rem 0; }
-    .note { background: #fff; border: 1px solid #ddd; padding: 0.9rem 1rem; margin: 1.25rem 0; }
-    a { color: #0b3d91; }
-    ul { padding-left: 1.2rem; }
+    :root { color-scheme: light; --ink: #1c1917; --muted: #57534e; --line: #e7e5e4; --bg: #fafaf9; --card: #fff; --warn: #fff7ed; --warn-line: #fdba74; --info: #f0f9ff; --info-line: #7dd3fc; --good: #166534; --bad: #991b1b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.55 "Iowan Old Style", Georgia, serif; color: var(--ink); background: var(--bg); }
+    main { max-width: 58rem; margin: 0 auto; padding: 2rem 1.15rem 4rem; }
+    h1 { font-size: 1.85rem; line-height: 1.2; margin: 0 0 0.6rem; }
+    h2 { font-size: 1.28rem; margin: 2rem 0 0.45rem; }
+    h3 { font-size: 1.05rem; margin: 1.25rem 0 0.35rem; }
+    p { margin: 0.45rem 0; }
+    .lede { color: var(--muted); }
+    .nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.8rem 0 1.2rem; }
+    button { font: inherit; border: 1px solid #d6d3d1; background: #fff; color: var(--ink); padding: 0.35rem 0.7rem; cursor: pointer; }
+    button[aria-pressed="true"] { background: #1c1917; color: #fff; border-color: #1c1917; }
+    .sheet { display: none; }
+    .sheet.active { display: block; }
+    .callout { border: 1px solid var(--warn-line); background: var(--warn); padding: 0.85rem 1rem; margin: 0.8rem 0 1.1rem; }
+    .callout.info { border-color: var(--info-line); background: var(--info); }
+    .callout strong { display: block; margin-bottom: 0.25rem; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.7rem; margin: 0.8rem 0 1rem; }
+    .stat { background: var(--card); border: 1px solid var(--line); padding: 0.7rem 0.75rem; }
+    .stat b { display: block; font-size: 1.25rem; }
+    .stat span { color: var(--muted); font-size: 0.82rem; }
+    .good { color: var(--good); }
+    .bad { color: var(--bad); }
+    .wrap { overflow-x: auto; margin: 0.6rem 0 0.4rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: #fff; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--line); }
+    th { font-size: 0.78rem; letter-spacing: 0.02em; color: var(--muted); font-weight: 600; }
+    tr.alt td { background: #f5f5f4; }
+    .note { color: var(--muted); font-size: 0.86rem; }
+    .bars { margin: 0.6rem 0; }
+    .bar-row { display: grid; grid-template-columns: 9.5rem 1fr 3.2rem; gap: 0.4rem; align-items: center; margin: 0.2rem 0; font-size: 0.86rem; }
+    .track { background: #e7e5e4; height: 0.55rem; }
+    .fill { height: 0.55rem; background: #44403c; }
+    .fill.lco { background: #78716c; }
+    .fill.lfp { background: #a8a29e; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem; }
+    .card { background: #fff; border: 1px solid var(--line); padding: 0.75rem 0.85rem; }
+    .card h3 { margin-top: 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin: 0.35rem 0; }
+    .controls span { color: var(--muted); font-size: 0.86rem; min-width: 11rem; }
+    footer { margin-top: 2rem; color: var(--muted); font-size: 0.86rem; }
+    @media (max-width: 800px) {
+      .stats, .cards { grid-template-columns: 1fr 1fr; }
+      .bar-row { grid-template-columns: 7rem 1fr 2.6rem; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Hyderabad battery recycling research</h1>
-    <p>A planning brief for a hydrometallurgical plant that buys assayed black mass and sells nickel, cobalt, and lithium salts. Figures are planning assumptions from public filings, government notices, and published prices, not a consent to build or a quote.</p>
+<main>
+  <h1>Hydromet plant: black mass to nickel, cobalt and lithium salts</h1>
+  <p class="lede">A Hyderabad refinery that buys black mass and sells salts. Separate from the mechanical shredding plan. Prices are Shanghai Metals Market on 3 December 2026, converted at ₹85 per dollar, the rate used by CSEP. Assays are mid-points of published ranges, not a lot certificate.</p>
+  <nav class="nav" aria-label="Canvas sections">
+    <button type="button" data-sheet="salts" aria-pressed="true">Hydromet salts</button>
+    <button type="button" data-sheet="path" aria-pressed="false">Hyderabad profit path</button>
+    <button type="button" data-sheet="fund" aria-pressed="false">Funding plan</button>
+    <button type="button" data-sheet="pilot" aria-pressed="false">Pilot plant</button>
+  </nav>
 
-    <div class="note">
-      <p><strong>Recommended path.</strong> A 1,000 tonne-per-year salt plant in Patancheru–Pashamylaram, Sangareddy. Buy cobalt-bearing NMC or LCO black mass. Keep the lithium EPR certificate. Run a C-MET or CSIR-NML pilot and close the mass balance before buying the commercial train. Do not count the Mines critical-mineral subsidy: that application window closed on 1 April 2026.</p>
+  <section id="salts" class="sheet active">
+    <div class="callout"><strong>Profitable on cobalt-bearing black mass. Not on LFP.</strong>
+      One kilogram of NMC black mass, at the base assay below, holds about ₹669 of lithium carbonate, nickel sulphate, cobalt sulphate and manganese at full China prices. After ₹50/kg for reagents, power, labour and effluent, the cash spread stays positive until the buy price reaches about ₹619/kg. Indian NMC quotes sit at ₹200–350/kg, and a November 2025 trader quote was ₹450–600/kg. LFP holds about ₹191/kg, almost all lithium, against a market of ₹80–130/kg, so the spread disappears once conversion and a grade discount are included. Cobalt is the profit. Lithium carbonate at $11,758 a tonne does not carry the plant.
+    </div>
+    <div class="stats">
+      <div class="stat"><b class="good" id="stat-nmc">₹667</b><span>NMC salt value per kg, full price</span></div>
+      <div class="stat"><b class="good" id="stat-lco">₹1,045</b><span>LCO salt value per kg, full price</span></div>
+      <div class="stat"><b class="bad" id="stat-lfp">₹191</b><span>LFP salt value per kg, full price</span></div>
+      <div class="stat"><b>₹25 cr</b><span>Mines subsidy cap, new company. Window is closed; see Funding.</span></div>
     </div>
 
-    <h2>What the public numbers say</h2>
-    <ul>
-      <li>Gravita FY25 profit after tax was ₹312 crore, about 8.1% of revenue. RecycleKaro’s standalone net margin was about 10.3%. EPR was 2.6% of RecycleKaro’s operating revenue.</li>
-      <li>BatX FY25 standalone revenue was ₹34.2 crore and the net loss was ₹7.8 crore. Do not copy that website as the business case.</li>
-      <li>At December 2026 planning prices, salt value is about ₹667–669 per kg of NMC black mass and about ₹1,050 per kg of LCO. LFP is about ₹191 per kg and does not carry this plant.</li>
-      <li>On 700 tonnes of NMC, bought at ₹350/kg, with 85% realisation and ₹50/kg conversion, cash margin is about ₹12 crore before depreciation, interest, and tax. Payback is about 8 years on a ₹100 crore plant and about 3.5 years on a ₹40 crore plant.</li>
-      <li>The spread disappears if black mass stays near ₹600/kg, or if the seller keeps the EPR certificate.</li>
-    </ul>
+    <h2>What each element is worth</h2>
+    <p>Recovery used here is the CSEP benchmark for hydrometallurgy: lithium 90%, nickel 99%, cobalt 99%, manganese 95%. Lithium is valued as battery-grade carbonate ($11,758/t). Nickel and cobalt are valued as the sulphate salts SMM actually quotes ($3,618/t and $10,314/t), not as LME metal. A first plant that misses 99% purity will not get these prices. Graphite is 15–25% of black mass and is left at zero until a buyer accepts the anode spec.</p>
+    <h3>Salt revenue in each kilogram of black mass, at full December 2026 prices</h3>
+    <div class="bars" id="salt-bars"></div>
+    <p class="note">Base assays, share of black-mass weight: NMC lithium 4%, nickel 10%, cobalt 8%, manganese 5%. LCO lithium 6%, cobalt 18%, nickel 1%. LFP lithium 4% and no nickel or cobalt. Ranges behind these mid-points are RecycleKaro’s published bands (NMC lithium 2–6%, nickel 5–15%, cobalt 5–20%). Source of salt prices: SMM spot, 3 December 2026. Manganese uses the CSEP / IMF metal price of ₹181/kg, because sulphate was not on that SMM board.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Element</th><th>Leaves the plant as</th><th>Price used</th><th>Role in the P&amp;L</th></tr></thead>
+      <tbody>
+        <tr><td>Lithium</td><td>Lithium carbonate</td><td>$11,758/t, about ₹999/kg</td><td>Real, and too small to pay for the plant on its own</td></tr>
+        <tr class="alt"><td>Nickel</td><td>Nickel sulphate</td><td>$3,618/t of salt, about ₹308/kg</td><td>Second metal in NMC. Thin in phone-battery LCO</td></tr>
+        <tr><td>Cobalt</td><td>Cobalt sulphate</td><td>$10,314/t of salt, about ₹877/kg</td><td>The margin. This is why LCO and NMC work and LFP does not</td></tr>
+        <tr class="alt"><td>Manganese</td><td>Manganese salt, valued here as metal</td><td>₹181/kg of metal</td><td>Recover it to hit the yield rule. Do not underwrite the loan on it</td></tr>
+        <tr><td>Copper</td><td>Cathode or salt, if the assay shows it</td><td>Not in the base case</td><td>Often already removed before black mass is sold</td></tr>
+        <tr class="alt"><td>Graphite and iron</td><td>Residue or a later product</td><td>Zero</td><td>LFP’s iron and phosphate stay in this row</td></tr>
+      </tbody>
+    </table></div>
 
-    <h2>How it gets funded</h2>
-    <p>Mid-case project is ₹100 crore. Promoter equity ₹15 crore, strategic offtaker equity ₹15 crore, and an IREDA or SIDBI loan of ₹70 crore. Telangana stamp duty, power, and SGST reimbursements are claimed after commercial production. They are not day-one cash.</p>
+    <h2>Cash margin on a 1,000 tpa refinery</h2>
+    <p>Pick the chemistry and the prices. Revenue is the salt value above, multiplied by the realisation you think year one can actually collect. Conversion cost is everything except black mass: reagents, power, people, effluent and maintenance. The Torino study put reagents and energy at about 1–1.5% of operating cost each, because feedstock dominated, which is roughly ₹20–30/kg. ₹50/kg is the planning case. ₹80/kg is the cautious case. Depreciation, interest and tax are not deducted.</p>
+    <div class="controls"><span>Chemistry</span><button type="button" data-k="chem" data-v="nmc" aria-pressed="true">NMC</button><button type="button" data-k="chem" data-v="lco">LCO</button><button type="button" data-k="chem" data-v="lfp">LFP</button></div>
+    <div class="controls"><span>Black mass buy ₹/kg</span><button type="button" data-k="buy" data-v="200">200</button><button type="button" data-k="buy" data-v="350" aria-pressed="true">350</button><button type="button" data-k="buy" data-v="450">450</button><button type="button" data-k="buy" data-v="600">600</button></div>
+    <div class="controls"><span>Price realisation</span><button type="button" data-k="real" data-v="70">70%</button><button type="button" data-k="real" data-v="85" aria-pressed="true">85%</button><button type="button" data-k="real" data-v="100">100%</button></div>
+    <div class="controls"><span>Conversion cost ₹/kg</span><button type="button" data-k="conv" data-v="25">25</button><button type="button" data-k="conv" data-v="50" aria-pressed="true">50</button><button type="button" data-k="conv" data-v="80">80</button></div>
+    <div class="controls"><span>Utilisation</span><button type="button" data-k="util" data-v="50">50%</button><button type="button" data-k="util" data-v="70" aria-pressed="true">70%</button><button type="button" data-k="util" data-v="90">90%</button></div>
+    <div class="controls"><span>Installed plant</span><button type="button" data-k="capex" data-v="40">₹40 cr</button><button type="button" data-k="capex" data-v="100" aria-pressed="true">₹100 cr</button><button type="button" data-k="capex" data-v="210">₹210 cr</button></div>
+    <p class="note">₹40 crore is about ₹42 lakh per annual tonne, the Torino intensity, on 1,000 tpa. ₹100 crore is the planning budget with Indian effluent scope. ₹210 crore is the same intensity applied to a 5,000 tpa line, shown so a big plant can be tested against a 1,000 tpa book of tonnes.</p>
+    <div class="stats">
+      <div class="stat"><b id="e-tonnes">700 t</b><span>Black mass processed</span></div>
+      <div class="stat"><b id="e-revkg">₹567</b><span>Revenue per kg after realisation</span></div>
+      <div class="stat"><b id="e-margin">₹11.7 cr</b><span>Cash margin after black mass and conversion</span></div>
+      <div class="stat"><b id="e-pay">8.6 yr</b><span id="e-pay-label">Payback on ₹100 cr</span></div>
+    </div>
+    <div class="wrap"><table>
+      <thead><tr><th>Line</th><th>This case</th><th>Basis</th></tr></thead>
+      <tbody id="e-rows"></tbody>
+    </table></div>
+    <p class="note" id="e-foot"></p>
 
-    <h2>Source files</h2>
-    <ul>
-      <li><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-hydromet-salts.canvas.tsx">Hydromet salts, profit path, funding, and pilot</a></li>
-      <li><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-battery-recycling-plan.canvas.tsx">Mechanical plant and market brief</a></li>
-      <li><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-profit-path.canvas.tsx">Profit path</a></li>
-    </ul>
-    <p>Repository: <a href="https://github.com/kpvarma5899/battery-recycling">github.com/kpvarma5899/battery-recycling</a></p>
-  </main>
+    <h2>Plant size and what it costs</h2>
+    <p>Start at 1,000 tonnes a year of black mass. That is already large against India’s formal stream: NITI’s January 2026 paper expected only 5,040 tonnes of lithium batteries through formal recycling in 2025, which is on the order of 2,000 tonnes of black mass for the whole country. A 1,000 tonne refinery is half of that. A 5,000 tonne refinery is a second decision, after the first line has held purity and the purchase contracts are signed.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Anchor</th><th>Figure</th><th>What it scales to</th></tr></thead>
+      <tbody>
+        <tr><td>Politecnico di Torino, March 2026, 10,000 tpa model</td><td>€43.8 million</td><td>About ₹416 crore at ₹95 per euro, or roughly ₹42 lakh of capital per annual tonne. Their base case at 90% utilisation made a 16% EBITDA margin and a 21% IRR, with feedstock as more than 95% of operating cost.</td></tr>
+        <tr class="alt"><td>BusinessLine, 19 September 2025</td><td>Above ₹100 crore</td><td>Their floor for a 5,000 tpa refining plant. Reagents and yield are why they say refining, not black mass, is the value.</td></tr>
+        <tr><td>Rubamin, December 2023</td><td>₹525 crore</td><td>Planned investment to refine 5,000 tpa of black mass. The high end. Use it as a ceiling for a second line, not as the cheque for line one.</td></tr>
+        <tr class="alt"><td>Namo eWaste, 12 November 2025</td><td>$2–4 million</td><td>A technology tie-up budget, discussed as a JV. This is a licence and kit figure, not an installed plant.</td></tr>
+        <tr><td>Ministry of Mines, gazette 8 September 2025</td><td>₹25 crore cap</td><td>Group B, global revenue under ₹200 crore. Capex grant is 20% only for chemical extraction to about 99% purity and at least 80% yield. On a ₹100 crore line that is ₹20 crore. It does not fund a ₹400 crore line. The Funding plan records that this window closed on 1 April 2026.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Planning split for the ₹100 crore case, so the effluent plant is not value-engineered out: leach and filtration about a fifth, solvent extraction about a third, crystallisers and dryers about 15%, zero liquid discharge and scrubbers about a fifth, and the lab, tank farm and utilities the rest. This is a layout allowance, not a vendor quote. Land is extra. Six to ten acres in the Patancheru–Pashamylaram belt, with room for acid storage and a fenced tank farm. Inside GHMC, and inside an electronics park, is the wrong land.</p>
+
+    <h2>How the plant is organised</h2>
+    <p>The commercial blocks are fixed. The recipe, the acid strength and the temperatures belong in the technology licence and the trial report, not in a purchase order written from a brochure.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Block</th><th>Job</th><th>What has to be true</th></tr></thead>
+      <tbody>
+        <tr><td>1. Intake</td><td>Weigh, sample and assay every lot before it is paid for</td><td>ICP result for Li, Ni, Co, Mn, Cu, Al, Fe and moisture. Payment on the assay, not on the truck weight alone</td></tr>
+        <tr class="alt"><td>2. Blend</td><td>Keep one chemistry in a campaign</td><td>NMC, LCO and LFP do not share a setpoint. A mixed silo is how purity misses 99%</td></tr>
+        <tr><td>3. Leach and clarify</td><td>Take the metals into solution and drop the graphite</td><td>Filter press, scrubber, and a residue path named to Dundigal or GEPIL</td></tr>
+        <tr class="alt"><td>4. Impurity cut</td><td>Take out iron, aluminium and copper</td><td>These three destroy sulphate specs if they reach the crystalliser</td></tr>
+        <tr><td>5. Separate Ni, Co, Mn</td><td>Solvent extraction or selective precipitation</td><td>This is the expensive, licensed part of the plant</td></tr>
+        <tr class="alt"><td>6. Lithium</td><td>Carbonate from the remaining solution</td><td>Recovery is lower than nickel and cobalt. Design for 90%, and prove it</td></tr>
+        <tr><td>7. Dry and pack</td><td>Lot-wise bags with an assay certificate</td><td>Battery grade is a customer qualification, not a label on the bag</td></tr>
+        <tr class="alt"><td>8. Water and air</td><td>Zero liquid discharge and a scrubber</td><td>TSPCB will tie the consent to this drawing</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>What to buy, and what to refuse</h2>
+    <p>There is no honest catalogue price for a 1,000 tpa salt plant the way there is for a shredder. The buys that exist in public are a pilot, a technology licence, or a ₹100 crore-class plant. Anything advertised as a hydromet plant for a few lakh dollars is a pilot skid or a mislabeled machine. One Alibaba hydromet card in the earlier search was $42,000 and listed a shipping weight of 480 kg.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Buy</th><th>Public price</th><th>Decision</th></tr></thead>
+      <tbody>
+        <tr><td>C-MET technology transfer</td><td>₹5.69 lakh plus tax</td><td>Government know-how for lithium, cobalt, manganese and nickel, stated recovery above 95% and purity at or above 98%, as oxides and carbonate. Their own estimate for a 100 kg-a-day battery pilot is about ₹50 lakh excluding land and civil works, in about 2,500 square feet. Do this, or an equivalent paid trial, on one tonne of the black mass you can actually buy. It is not the commercial plant.</td></tr>
+        <tr class="alt"><td>LN Indtech, blackmass.in</td><td>Quote</td><td>Indian fabricator of leach reactors, filters, dosing, scrubbers and pilot skids. Right counterparty for the trial plant. Ask for a commercial reference before they are allowed to price the 1,000 tpa line.</td></tr>
+        <tr><td>Performance-guaranteed 1,000 tpa train</td><td>₹40–100 crore installed</td><td>The purchase. The contract states recovery and 99% purity on your assay, with holdback until the trial lot passes a customer or an independent lab. The ₹40 crore end is the thesis intensity. The ₹100 crore end is the BusinessLine floor, scaled down and then padded for Indian effluent scope.</td></tr>
+        <tr class="alt"><td>Catalogue hydromet plant</td><td>Under ₹15 crore</td><td>Refuse it for a commercial line. A number that low can be a pilot. It cannot be a solvent-extraction refinery with zero liquid discharge.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout info"><strong>Order of the cheque</strong>
+      Spend under ₹1 crore on the assay trial and the C-MET or pilot package. Sign black-mass contracts for at least 700 tonnes a year of LCO or NMC, with a reject right if cobalt is below the assay in the contract. Only then release the ₹40–100 crore order. The Ministry of Mines application goes in with that order, because the subsidy pays 20% of eligible chemical-extraction capex and nothing for a shredder. The Funding plan records that this window has since closed.
+    </div>
+
+    <h2>Feedstock, consent, and the certificate question</h2>
+    <p>Buying black mass is not the same legal object as recycling a battery. Black mass moves as a process waste. Buy it only from a recycler who already holds TSPCB consent and a hazardous-waste authorisation, on a manifest. A cash purchase from an unregistered shed fails the consent and can fail a later feedstock rule. Hyderabad’s advantage is phone and laptop scrap, which is LCO, high in cobalt. Two-wheeler EV packs trending to LFP are the wrong contract.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Gate</th><th>Authority</th><th>Hydromet-specific point</th></tr></thead>
+      <tbody>
+        <tr><td>Pre-application meeting</td><td>TSPCB, Sanath Nagar</td><td>Ask whether this capacity needs environmental clearance before CFE. Do not start civil works on a guess</td></tr>
+        <tr class="alt"><td>Consent for Establishment</td><td>TSPCB via TS-iPASS, red category</td><td>The file is a chemical plant: acid storage, solvent, scrubber, ZLD, product list as carbonate and sulphates</td></tr>
+        <tr><td>Consent for Operation and hazardous-waste authorisation</td><td>TSPCB combined order</td><td>Residue and spent solvent need a named outlet: Dundigal TSDF or GEPIL, Rakamcharla</td></tr>
+        <tr class="alt"><td>Factory, fire, labour, public liability</td><td>State inspectorates</td><td>Solvent and acid storage drive the fire NOC and the insurance</td></tr>
+        <tr><td>Recycler registration</td><td>CPCB, eprbattery.cpcb.gov.in</td><td>Confirm in writing whether salts made from purchased black mass generate EPR certificates. The metal P&amp;L in this note does not assume that income</td></tr>
+        <tr class="alt"><td>Critical mineral scheme</td><td>Ministry of Mines</td><td>This process is the eligible one: black mass to metal or salt. Purity normally at least 99%. Yield at least 80% of recoverable critical minerals. Group B ceiling ₹25 crore, of which opex support is capped at ₹5 crore. The Funding plan records that the window closed on 1 April 2026.</td></tr>
+      </tbody>
+    </table></div>
+    <p>Circulogy’s India band, updated through November 2026, is ₹200–350/kg for NMC and ₹80–130/kg for LFP, on a payable-metals settlement of roughly 60–80% of contained value. SMM’s December 2025 note put ternary black-mass payables near 75–77% for nickel and cobalt and 73–75% for lithium. Circle8’s 24 September 2026 marketplace snapshot showed cobalt and nickel payables around 72–78%, and lithium often not offered. If a seller will not state the assay, do not take a flat price.</p>
+
+    <h2>Eighteen to thirty months</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Window</th><th>Work</th><th>Cheque</th></tr></thead>
+      <tbody>
+        <tr><td>Month 0–4</td><td>Company, TSPCB pre-application, and a paid trial on one tonne of LCO or NMC black mass through C-MET or a pilot skid. Independent ICP on the salts.</td><td>Under ₹1 crore. Stop if cobalt recovery or purity misses the contract you are about to sign.</td></tr>
+        <tr class="alt"><td>Month 3–8</td><td>Offtake letters for sulphate and carbonate, even at industrial grade for year one. Purchase contracts for 700 tonnes a year with an assay reject. Plot in Sangareddy, six to ten acres, plus the ZLD pad.</td><td>Land about ₹12–20 crore at the ₹5,000/sqm working assumption used for this corridor. Walk away if the plot cannot hold acids.</td></tr>
+        <tr><td>Month 6–18</td><td>CFE, then the performance-guaranteed train, lab, and ZLD. Mines-scheme application in the same quarter as the equipment order, if a round is open. Factory and fire files in parallel.</td><td>₹40–100 crore of plant, released on inspection and the acceptance lot. Subsidy, if a round is open and approved, comes back later and is capped at ₹25 crore.</td></tr>
+        <tr class="alt"><td>Month 18–30</td><td>CFO, hazardous-waste authorisation, first commercial campaigns of a single chemistry. Qualify one buyer up from industrial grade toward battery grade. Hold 70% utilisation for two quarters before any talk of 5,000 tpa.</td><td>Working capital is about two months of black mass. At ₹350/kg and 1,000 tpa that is about ₹6 crore. At ₹450/kg it is about ₹7.5 crore. Do not fund the inventory out of the machinery budget.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="cards">
+      <div class="card"><h3>Cash to first salt</h3><p>Trial under ₹1 crore. Land ₹12–20 crore. Plant ₹40–100 crore. Inventory about ₹6–8 crore. A working total is ₹60–130 crore before any subsidy. A subsidy is a recovery, not the down payment.</p></div>
+      <div class="card"><h3>Year-one product</h3><p>Sell industrial-grade sulphate and carbonate if battery grade is not qualified. The model’s 70% realisation case is that year. Battery grade is a year-two price, earned customer by customer.</p></div>
+      <div class="card"><h3>Stop the project if</h3><p>The trial misses 99% purity, the only contracts on offer are LFP, delivered NMC or LCO stays above the breakeven shown in the model, or TSPCB wants environmental clearance you have not started.</p></div>
+    </div>
+
+    <h2>Sources</h2>
+    <p>Prices: Shanghai Metals Market spot board, 3 December 2026, battery-grade lithium carbonate, battery-grade nickel sulphate, and China cobalt sulphate. Benchmark Mineral Intelligence, 2 December 2026, for the grade definitions (carbonate at least 99.2%, nickel sulphate above 22% nickel, cobalt sulphate above 20.5% cobalt). CSEP, Battery Circularity in India, 2026, for recovery rates and the manganese price, with their own rupee conversion at ₹85 per dollar. Circulogy, black-mass price note updated 16 November 2026. RecycleKaro, chemistry bands. SMM, 23 December 2025, on ternary payables. Circle8 BMx snapshot, 24 September 2026.</p>
+    <p>Capital: Politecnico di Torino, Industrial Hydrometallurgical Recycling of Li-Ion Battery Black Mass, March 2026. The Hindu BusinessLine, 19 September 2025. Rubamin interview, EVreporter, 15 December 2023. Namo eWaste call, 12 November 2025. Ministry of Mines gazette, 8 September 2025. C-MET expression of interest for lithium-ion recycling technology transfer. LN Indtech, blackmass.in. NITI Aayog, January 2026, for the 5,040 tonne formal volume used to size the first line.</p>
+    <p class="note">Salt prices move every week, and black mass is settled on an assay. Rerun the model with the ICP of the lot you are about to buy. This is a research plan, not a consent, a licence, or a loan document.</p>
+  </section>
+
+  <section id="path" class="sheet">
+    <div class="callout info"><strong>Best path: 1,000 tpa salt plant in Sangareddy, and keep the lithium certificate</strong>
+      Move forward with hydrometallurgy on assayed LCO or NMC black mass, on 6–10 acres in Patancheru–Pashamylaram, with a ₹40–100 crore plant. Do not start with a shredder, an LFP contract, or a ₹525 crore line. The profit increase over selling salts alone is the EPR certificate on the metal you produce and sell. Gravita gives that certificate back to battery makers and treats it as profit-neutral. Keep it until a seller forces you to pay it away. On the default NMC case, keeping lithium at the top of the legal band and the other metals at the floor adds about ₹9 crore a year at 700 tonnes.
+    </div>
+    <div class="stats">
+      <div class="stat"><b class="good">10.3%</b><span>Highest FY25 net margin, RecycleKaro</span></div>
+      <div class="stat"><b>8.1%</b><span>Gravita net margin, the scale leader</span></div>
+      <div class="stat"><b>2.6%</b><span>EPR share of RecycleKaro sales</span></div>
+      <div class="stat"><b>188 t</b><span>Lithium credits left, 29 Oct 2026</span></div>
+    </div>
+    <h2>Who in India is actually profitable</h2>
+    <p>Margin, not revenue, is the comparison. Gravita is an order of magnitude larger than the lithium specialists and makes its money on lead, tolling, and value-added metal. RecycleKaro’s higher percentage is a smaller metals business. Attero doubled sales and did not double profit. BatX, the closest young lithium recycler, is still loss-making. None of them live on certificate sales.</p>
+    <h3>FY25 net margin</h3>
+    <div class="bars" id="margin-bars"></div>
+    <p class="note">RecycleKaro standalone PAT ₹18.92 crore on operating revenue ₹183.70 crore. Gravita consolidated PAT ₹312 crore on ₹3,869 crore. Lohum ₹33 crore on ₹821 crore (Altius; a second tracker says ₹835 crore). Attero ₹14.6 crore on ₹961 crore, Entrackr from RoC, 24 March 2026. BatX loss ₹7.8 crore on ₹34.2 crore.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Company</th><th>FY25 revenue</th><th>FY25 PAT</th><th>Net margin</th><th>Where the profit sits</th><th>What they do with EPR</th></tr></thead>
+      <tbody>
+        <tr><td>RecycleKaro (Evergreen)</td><td>₹184 cr</td><td>₹18.9 cr</td><td>10.3%</td><td>Sale of finished metals ₹178.9 crore. Consolidated PAT was ₹22.3 crore on total income of ₹220.6 crore.</td><td>EPR sales ₹4.77 crore, up from ₹0.42 crore. Real money, and only 2.6% of operating revenue.</td></tr>
+        <tr class="alt"><td>Gravita</td><td>₹3,869 cr</td><td>₹312 cr</td><td>8.1%</td><td>Lead is 88%+ of revenue. Adjusted EBITDA ₹404 crore, 10.43%. Pre-tax ROIC 27%. Value-added products 46% of revenue.</td><td>On 5 May 2025 management said OEM-tolling certificates are passed back. They do not put EPR profit in the plan. It is a tool to pay up for domestic scrap.</td></tr>
+        <tr><td>Lohum</td><td>₹821 cr</td><td>₹33 cr</td><td>4.0%</td><td>EBITDA margin 10.5%. Recycling and refined salts are the bulk. Second-life packs and a smaller new-pack line sit beside them.</td><td>Not broken out in the public summaries. The reported profit is explained as materials, not as certificates.</td></tr>
+        <tr class="alt"><td>Attero</td><td>₹961 cr</td><td>₹14.6 cr</td><td>1.5%</td><td>Product sales ₹822 crore. Material was 89% of cost. EBITDA margin 3.22%. PAT was ₹14.5 crore in FY24 on half the sales.</td><td>Services, including EPR compliance, are the non-product slice. They did not stop the margin from compressing as sales grew.</td></tr>
+        <tr><td>BatX</td><td>₹34 cr</td><td>−₹7.8 cr</td><td>−23%</td><td>5,100 tpa hub, salts and black mass, still scaling. Expenses ₹42 crore.</td><td>Not disclosed. A loss-making plant does not become profitable because the portal exists.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>How selling EPR certificates makes money</h2>
+    <p>A certificate is kilograms of key metal you produced and sold. From 1 April 2026 the only legal trade is on the CPCB–MSTC platform. The 14 March 2024 amendment fixes the price between 30% and 100% of environmental compensation. A blog figure of about ₹15/kg for a lithium-ion battery credit is not this band.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Metal</th><th>Floor, 30% of EC</th><th>Ceiling, 100% of EC</th><th>Why it matters here</th></tr></thead>
+      <tbody>
+        <tr><td>Lithium</td><td>₹720/kg</td><td>₹2,400/kg</td><td>Scarce. On 29 Oct 2026 only 188 tonnes of lithium credits were still unsold, against a displayed target of 92,365 tonnes</td></tr>
+        <tr class="alt"><td>Cobalt, nickel, manganese</td><td>₹166/kg</td><td>₹555/kg</td><td>Issued on the kilograms you actually sell, not on the tonne of black mass</td></tr>
+        <tr><td>Copper</td><td>₹81/kg</td><td>₹270/kg</td><td>Only if your salt or cathode sale includes it</td></tr>
+        <tr class="alt"><td>Aluminium, iron</td><td>₹36/kg</td><td>₹120/kg</td><td>Low value. LFP’s iron does not rescue a weak lithium price</td></tr>
+        <tr><td>Lead, for comparison</td><td>₹5.4/kg</td><td>₹18/kg</td><td>A deep, oversupplied market. Gravita’s scale is in this metal, and the certificate is cheap</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Source: CPCB environmental compensation guidelines, September 2024, and rule 10(17) as amended on 14 March 2024. Volumes: Recykal Times, 29 October 2026. Venue: MSTC electronic platform from 1 April 2026.</p>
+
+    <h3>What the certificate adds, on 700 tonnes of NMC</h3>
+    <p>Metal case is fixed at 85% of the China salt price, black mass at ₹350/kg, and conversion at ₹50/kg. Scarce means lithium at ₹2,400/kg and cobalt, nickel and manganese at the ₹166 floor.</p>
+    <div class="controls">
+      <button type="button" data-epr="none">Pass the certificate back</button>
+      <button type="button" data-epr="floor">All metals at the floor</button>
+      <button type="button" data-epr="scarce" aria-pressed="true">Lithium at the ceiling</button>
+      <button type="button" data-epr="ceiling">Every metal at the ceiling</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="p-metal">₹11.7 cr</b><span>Metal cash margin</span></div>
+      <div class="stat"><b id="p-epr" class="good">₹8.7 cr</b><span>EPR cash, if you keep it</span></div>
+      <div class="stat"><b id="p-total" class="good">₹20.4 cr</b><span>Combined cash margin</span></div>
+      <div class="stat"><b id="p-pay">4.9 yr</b><span>Payback on a ₹100 cr plant</span></div>
+    </div>
+    <p class="note" id="p-note"></p>
+
+    <h2>How to increase the profit</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Lever</th><th>What it is worth</th><th>Do this</th></tr></thead>
+      <tbody>
+        <tr><td>Keep the certificate</td><td>About ₹4 crore at the floor, ₹9 crore in the scarcity case, ₹15 crore at the ceiling, on 700 tonnes of NMC</td><td>The refiner who sells the salt should hold the certificate. Pass it back only when two sellers demand that.</td></tr>
+        <tr class="alt"><td>Refuse LFP</td><td>Salt value about ₹191/kg against ₹80–130/kg of powder</td><td>Hyderabad phone and laptop scrap is LCO. Campaign one chemistry at a time.</td></tr>
+        <tr><td>Get from 85% to 100% of the China salt price</td><td>About ₹100/kg of NMC, larger than the floor certificate</td><td>Year one can be industrial grade. Qualify one buyer in year two. Purity of 99% is also the Mines-scheme gate if a later round opens.</td></tr>
+        <tr class="alt"><td>Pay on the assay</td><td>A 2-point miss on cobalt is tens of rupees per kilogram of powder</td><td>ICP before payment. Reject lots under the contracted cobalt grade.</td></tr>
+        <tr><td>Stay at 1,000 tpa</td><td>The same metal margin pays back ₹40 crore in about three years and ₹100 crore in about eight</td><td>Rubamin’s ₹525 crore quote is a 5,000 tpa ceiling, not line one.</td></tr>
+        <tr class="alt"><td>Toll when the powder is expensive</td><td>At a ₹600/kg buy the metal spread on NMC at 85% realisation is gone</td><td>Process a battery maker’s black mass for a fee and keep a defined share of the certificate.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Machinery and location, in the order to spend</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Step</th><th>Where</th><th>Spend</th><th>Stop if</th></tr></thead>
+      <tbody>
+        <tr><td>1. Trial</td><td>C-MET know-how is listed at ₹5.69 lakh plus tax. A 100 kg-a-day pilot is about ₹50 lakh excluding land. LN Indtech builds the skid.</td><td>Under ₹1 crore, on one tonne of the powder you can really buy</td><td>Cobalt recovery or purity misses 99%</td></tr>
+        <tr class="alt"><td>2. Land</td><td>Patancheru–Pashamylaram, Sangareddy. Residue to Dundigal TSDF or GEPIL at Rakamcharla. Six to ten acres.</td><td>About ₹12–20 crore</td><td>TSPCB says the plot cannot hold a chemical plant</td></tr>
+        <tr><td>3. Plant</td><td>Leach, solvent extraction, crystallisers, scrubber, ZLD, ICP lab.</td><td>₹40–100 crore. The Mines grant is capped at ₹25 crore.</td><td>The only bids are catalogue plants, or the only feedstock is LFP</td></tr>
+        <tr class="alt"><td>4. Certificates</td><td>eprbattery.cpcb.gov.in, then the MSTC platform only.</td><td>About ₹6–8 crore of powder inventory, separate from machinery</td><td>CPCB will not credit salts made from purchased black mass</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Company figures are FY25 filings. EPR bands are CPCB rates. Re-check the MSTC screen on the day you first bid.</p>
+  </section>
+
+  <section id="fund" class="sheet">
+    <div class="callout"><strong>Do not start the company on the Mines subsidy</strong>
+      The ₹1,500 crore critical-mineral recycling scheme closed on 1 April 2026. The Ministry of Mines told the Lok Sabha on 29 July 2026 that processing is finished and 58 recyclers are already eligible, with about 850,000 tonnes a year pledged against a 270,000 tonne target. A new company cannot file today. Group B also requires 5,000 tonnes a year and ₹25 crore of investment, so a 1,000 tonne line would miss the threshold even in a later round. Treat a second round as upside. Raise equity and a term loan against offtake.
+    </div>
+    <div class="stats">
+      <div class="stat"><b>₹100 cr</b><span>Planning project, mid case</span></div>
+      <div class="stat"><b>₹30 cr</b><span>Equity IREDA will ask for</span></div>
+      <div class="stat"><b>₹70 cr</b><span>Maximum IREDA loan, 70%</span></div>
+      <div class="stat"><b>₹0</b><span>Mines subsidy in the base case</span></div>
+    </div>
+    <h2>What the government will actually pay</h2>
+    <p>Every rupee below is a reimbursement or a loan. None of it is cash on the day you buy the land. Telangana pays after commercial production, through TG-iPASS. The classification below is the one printed in the MSME Policy 2024 guidelines: small is plant and machinery above ₹2.5 crore and up to ₹25 crore, with turnover above ₹10 crore and up to ₹100 crore. Medium is plant and machinery above ₹25 crore and up to ₹125 crore, with turnover above ₹100 crore and up to ₹500 crore. A salt plant of ₹40–100 crore of machinery is not a small unit.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Source</th><th>What you can get</th><th>When it arrives</th><th>Use it for</th></tr></thead>
+      <tbody>
+        <tr><td>Ministry of Mines recycling incentive</td><td>20% of eligible machinery if you start fast, capped at ₹25 crore for a company under ₹200 crore revenue, of which opex support is capped at ₹5 crore. Minimum for that group is 5,000 tpa and ₹25 crore invested. Land and buildings do not count.</td><td>Not open. Window was 2 October 2025 to 1 April 2026. PIB on 30 April 2026 said 58 entities are already in. Further rounds are only a possibility in the FAQs.</td><td>Do not put it in the sources of funds. If a round reopens and you can show 5,000 tpa, file then. The cap is still ₹25 crore.</td></tr>
+        <tr class="alt"><td>Telangana stamp duty</td><td>100% reimbursement of stamp duty on industrial land, and on lease, mortgage and hypothecation deeds, for an eligible MSME.</td><td>Claim within 6 months of commercial production on TG-iPASS.</td><td>Cash back after the plant is running. Pay the duty first.</td></tr>
+        <tr><td>Telangana SGST</td><td>Medium: 75% of net SGST for 7 years, or until it equals eligible fixed capital, whichever is earlier. Large, under T-IDEA: 50% for 7 years on the same cap.</td><td>Half-yearly, after production. A salts sale that is mostly interstate or export may have little SGST. The benefit is only the state tax you actually pay.</td><td>A slow return of capital. Not the down payment.</td></tr>
+        <tr class="alt"><td>Telangana power</td><td>₹1 per unit of energy charge for 5 years for a medium enterprise. Demand charges are excluded.</td><td>Half-yearly after production. The connection must be in the company’s name.</td><td>Trims the power bill. On a hydromet load it is real, and it is still a few crore over five years, not the plant.</td></tr>
+        <tr><td>Telangana capital subsidy and Pavala Vaddi</td><td>25% of fixed capital, capped at ₹30 lakh, and interest above 3% reimbursed up to 9% for 5 years. Both are for micro and small enterprises only.</td><td>After production, and only if plant and machinery stays within the small ceiling of ₹25 crore.</td><td>Shrinking the plant to collect ₹30 lakh is the wrong trade. Skip these.</td></tr>
+        <tr class="alt"><td>Land-cost and cleaner-production crumbs</td><td>25% of TGIIC land cost, capped at ₹10 lakh. Cleaner production 25%, capped at ₹5 lakh. Skill training ₹2,000 a person.</td><td>After production.</td><td>File them. Do not plan around them.</td></tr>
+        <tr><td>Telangana EV and electronics policy</td><td>Capital subsidy up to 20%, capped at ₹30 crore for a mega EV or storage manufacturer and ₹2 crore otherwise.</td><td>Only if ITE&amp;C accepts a recycler as an eligible manufacturer. The published policy is for EV and storage manufacturing.</td><td>Ask once, in writing. Leave it out of the model until they say yes.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Telangana: G.O. Ms. No. 16, 18 September 2024, and the operational guidelines on industries.telangana.gov.in. T-IDEA large-industry SGST is G.O. Ms. No. 28, 29 November 2014. Mines: Lok Sabha unstarred question 1738, 29 July 2026; PIB 30 April 2026; JNARDDC FAQs. Confirm the activity is not on Annexure I, the ineligible list, before the first TG-iPASS incentive claim. Sangareddy is outside GHMC, so the GHMC exclusion does not apply.</p>
+
+    <h2>The loan that can carry the plant</h2>
+    <p>IREDA’s financing norms, updated to 14 October 2025, name waste recycling for renewable energy, electric mobility and battery storage as an eligible manufacturing activity. The loan is at most 70% of project cost. Promoters bring 30% in cash before disbursement. Repayment is up to 7 years, with a moratorium of up to 1.5 years. Interest is the live IREDA grade, not a subsidised rate. The July 2025 manufacturing grades started around 9.2%. A later matrix took effect on 1 June 2026, so the sanction letter is the rate. SIDBI’s Green Finance Scheme will lend up to 75% and up to ₹100 crore to an MSME with Udyam registration, including a new unit. Use SIDBI if the company is still a medium enterprise. Use IREDA if the investment pushes it into large. One lead lender, not both on the same assets.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Lender</th><th>Fit</th><th>Shape of the money</th></tr></thead>
+      <tbody>
+        <tr><td>IREDA</td><td>Best fit. The scheme text names waste recycling for batteries and storage.</td><td>70% of an appraised project. 30% equity first. Up to 7 years. Moratorium up to 1.5 years. Security over the plant.</td></tr>
+        <tr class="alt"><td>SIDBI Green Finance</td><td>Use if Udyam still shows medium and the loan needed is inside ₹100 crore.</td><td>Up to 75% for a new or existing MSME. Tenure set to the project. Their environment and social review will ask for the TSPCB consent.</td></tr>
+        <tr><td>Technology Development Board</td><td>Only if the flowsheet is indigenous, for example a C-MET licence, the route they used for BatX. An imported catalogue plant is a weak file.</td><td>Soft loan at 5% simple interest, up to 50% of cost not yet incurred. The published repayment is nine monthly instalments after a one-year moratorium. That tenor cannot carry this plant. Ask TDB to confirm tenor before you rely on it. Treat it as a technology slice, not the mortgage.</td></tr>
+        <tr class="alt"><td>A scheduled bank, working capital</td><td>The inventory line. IREDA should not be your scrap overdraft.</td><td>₹6–8 crore cash-credit against assayed black mass and finished salts. Pavala Vaddi will not cheapen it, because that subsidy is for micro and small term loans.</td></tr>
+        <tr><td>MSE-GIFT interest subvention</td><td>Too small.</td><td>2% off a term loan, and the loan itself is capped at ₹2 crore, for micro and small only.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Who puts in the ₹30 crore of equity</h2>
+    <p>IREDA will not lend 70% to a company that still has to find its 30%. Split the equity so the promoter is not the only cheque, and so a buyer of the salts has a reason to stay.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Holder</th><th>Amount on a ₹100 cr project</th><th>Why they say yes</th></tr></thead>
+      <tbody>
+        <tr><td>Promoters</td><td>₹15 cr</td><td>Skin in the game. IREDA looks at this first. A smaller cheque usually means a smaller loan.</td></tr>
+        <tr class="alt"><td>A battery or chemical buyer</td><td>₹10–15 cr</td><td>They want cobalt and nickel sulphate, or they need a registered place for their black mass. Equity plus a five-year offtake is the combination that makes the loan appraise. This is the VinFast–BatX logic, with the buyer also on the cap table.</td></tr>
+        <tr><td>A climate or growth fund</td><td>Only the gap</td><td>BatX’s early round was Zephyr Peacock and others, and the company was still loss-making at ₹34 crore of revenue. A fund will price that risk. Do not wait for a fund to replace the offtake.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Sources and uses, ₹100 crore mid case</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Uses</th><th>₹ cr</th><th>Sources</th><th>₹ cr</th></tr></thead>
+      <tbody>
+        <tr><td>Trial, DPR, consents, interest during construction</td><td>7</td><td>Promoter equity</td><td>15</td></tr>
+        <tr class="alt"><td>Land, six to ten acres, Sangareddy</td><td>15</td><td>Strategic equity</td><td>15</td></tr>
+        <tr><td>Salt plant, ZLD, lab, erection</td><td>70</td><td>IREDA or SIDBI term loan</td><td>70</td></tr>
+        <tr class="alt"><td>Opening powder and salts</td><td>8</td><td>Cash credit, separate sanction</td><td>8</td></tr>
+        <tr><td>Total cash to first salt</td><td>100</td><td>Total</td><td>108</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">The extra ₹8 crore on the sources side is the working-capital limit, which sits beside the ₹100 crore project rather than inside the 70% term loan. If the plant quote is ₹40 crore instead of ₹70 crore, cut the loan and keep the 30% equity ratio. If the quote is ₹100 crore of machinery alone, the project is about ₹130 crore and the equity cheque becomes about ₹39 crore.</p>
+
+    <h2>Order of the raise</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Step</th><th>Action</th><th>Do not</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Incorporate a company. Open the IREDA and SIDBI conversations with a two-page note: 1,000 tpa, LCO or NMC only, Sangareddy, and the offtake you are chasing.</td><td>Apply to the Mines portal. It is closed.</td></tr>
+        <tr class="alt"><td>2</td><td>Sign a term sheet with one salt buyer or black-mass supplier for at least 700 tonnes a year, with an assay reject. That term sheet is the equity pitch.</td><td>Pay for land before a lender has said the activity is eligible.</td></tr>
+        <tr><td>3</td><td>Commission the DPR the lender will appraise. Telangana’s approved project cost is the cost that bank or IREDA sanctions.</td><td>Spend the equity on machinery before the consent matches the drawing.</td></tr>
+        <tr class="alt"><td>4</td><td>Promoters wire their ₹15 crore. The strategic investor wires against the offtake and a board seat. Then the lender disburses against milestones.</td><td>Give the strategic investor the EPR certificates as well as the salts, unless the price they pay for equity is lower because of it.</td></tr>
+        <tr><td>5</td><td>After commercial production, file stamp duty within six months and SGST and power every half year on TG-iPASS. Watch for a second Mines round, and file only if you can show 5,000 tpa.</td><td>Treat a reimbursement as money you can spend before it is credited.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">IREDA norms updated to 14 October 2025. SIDBI Green Finance scheme page. TDB modes of funding. Interest on the day of sanction governs. This is a funding plan, not a sanction letter.</p>
+  </section>
+
+  <section id="pilot" class="sheet">
+    <div class="callout"><strong>These are published windows, not a licence to run the chemistry</strong>
+      The steps below are the hydrometallurgical sequence used by C-MET Hyderabad, CSIR-NML, and the papers cited in each row. A pilot is a closed, scrubbed, bunded plant. Lithium hexafluorophosphate left in the electrolyte reacts with water to make hydrogen fluoride, so undried cells do not go into an open tank. Lock every setpoint on a one-tonne trial with C-MET or NML before you copy a number from a paper onto a vessel.
+    </div>
+    <div class="stats">
+      <div class="stat"><b>10 kg</b><span>C-MET batch, batteries to 100 L of liquor</span></div>
+      <div class="stat"><b>100 kg/day</b><span>C-MET pilot they will hand-hold</span></div>
+      <div class="stat"><b>100 L / 10 L</b><span>NML leach reactor / solvent-extraction set</span></div>
+      <div class="stat"><b>₹50 lakh</b><span>C-MET estimate, excluding land and civil</span></div>
+    </div>
+    <h2>Whose process this follows</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Group</th><th>What they showed</th><th>What you take from it</th></tr></thead>
+      <tbody>
+        <tr><td>Harper, Sommerville, Kendrick, Driscoll, Slater and others, Nature, 6 Nov 2019</td><td>The review from the Faraday Institution. The common leach is sulphuric acid plus hydrogen peroxide, which reduces insoluble cobalt(III) to soluble cobalt(II). Metals then leave by solvent extraction or by pH precipitation. Lithium leaves last, as carbonate or phosphate.</td><td>The block diagram. They also warn that shredding mixes anode and cathode and that neutralising the acid is a large cost.</td></tr>
+        <tr class="alt"><td>Kang, Senanayake, Sohn and Shin, Hydrometallurgy, 2010</td><td>Crushed prismatic cells, minus 16 mesh. Two-molar sulphuric acid, 6% hydrogen peroxide, 60°C, one hour, 100 g of solids per litre, more than 99% of the cobalt dissolved. Iron, aluminium and copper dropped at pH 6.5. Cobalt then extracted with 0.4-molar Cyanex 272, half saponified, near pH 6, in two counter-current stages. Overall cobalt recovery 92%.</td><td>The leach and the cobalt extraction for a cobalt-rich feed. This is laptop and prismatic LCO, which is the Hyderabad scrap.</td></tr>
+        <tr><td>Jha, Kumari, Jha, Kumar, Hait and Pandey, Metals, 2022, CSIR-NML</td><td>Laptop cathode, 58% cobalt. Leach at 80°C for 4 hours, 50 g/L, 10% hydrogen peroxide, two-molar acid. Manganese and impurities first with D2EHPA, then cobalt with 1-molar Cyanex 272 at pH 5.75. Two stages took about 99.7% of the cobalt. They crystallised 99.9% cobalt sulphate.</td><td>The order of solvents: manganese and impurities before cobalt. Precipitation alone did not separate this liquor.</td></tr>
+        <tr class="alt"><td>CSIR-NML technology note, Meshram and colleagues</td><td>Mixed chemistries LCO, NMC, NCA, LMO. Acid leach at 20–30% solids took 94–96% of lithium, cobalt, nickel and manganese. Sequential solvent extraction then made 96–99.9% salts, with iron, aluminium and copper kept out of the products, aluminium and copper recovered near 99%, and about 85% of the acid recycled. Graphite is a separate product.</td><td>The mixed-chemistry claim, and the reason the pilot must have an assay before every campaign. Their Jamshedpur pilot is a 1 tonne-a-day dismantler, a 100-litre extractor and a 10-litre solvent set, on a hire-operate-transfer model.</td></tr>
+        <tr><td>C-MET Hyderabad, MeitY Centre of Excellence with Telangana and Greenko</td><td>TRL 5. Leach, then hierarchical solvent extraction. Products are lithium carbonate, cobalt oxide, manganese dioxide and nickel oxide, recovery above 95%, purity at or above 98%. Demonstration batch is 10 kg of batteries making about 100 litres of liquor. Plant they will support is 100 kg of batteries a day, about 1,000 square feet to black mass and 1,500 square feet for extraction.</td><td>The pilot you should copy in size. Training is five days for three people, then three months of remote support. Know-how fee listed at ₹5.69 lakh. Their oxides are not yet the sulphate form a cathode plant usually buys, so the last step may have to change.</td></tr>
+        <tr class="alt"><td>Linda Gaines and Jeff Spangenberger, Argonne ReCell; Yan Wang, Worcester Polytechnic</td><td>ReCell’s direct-recycling line tries to keep the cathode crystal instead of dissolving it. Wang’s group dissolves the cathode and rebuilds an NMC hydroxide by putting the metals back in the right ratio.</td><td>Not the first pilot. Direct recycling needs sorted, single-chemistry scrap you will not have. Rebuilding NMC is a second plant after the salts are pure.</td></tr>
+        <tr><td>Industrial plants, not papers</td><td>Duesenfeld in Germany stops at a low-temperature mechanical step and a hydro line. Umicore smelts first and then leaches the alloy, which loses lithium to slag. Brunp, GEM and Huayou in China, and Redwood in Nevada, run integrated hydro at a scale this pilot is not.</td><td>Visit logic only. Do not buy their flowsheet from a brochure. The Indian public pilots are C-MET and NML.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>The sequence, one vessel at a time</h2>
+    <p>Feed for this pilot is black mass, or cells the C-MET train has already opened. One campaign is one chemistry. A 10 kg battery batch is the C-MET demonstration; about 4 kg of that weight arrives as black mass.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Step</th><th>What happens</th><th>Published window</th><th>Vessel and what leaves</th></tr></thead>
+      <tbody>
+        <tr><td>0. Receipt</td><td>Weigh the lot. Split out a sample. Moisture, and lithium, nickel, cobalt, manganese, copper, aluminium, iron by ICP. Reject if the cobalt is below the contract or if the bag is a mix of LFP and LCO.</td><td>No process number. The 2022 NML paper started from a cathode that was 58% cobalt. A phone-black-mass lot will be lower because of graphite.</td><td>Sample spear, oven for moisture, and access to an ICP. The lot either goes to the leach tank or back on the truck.</td></tr>
+        <tr class="alt"><td>1. Dry the electrolyte off</td><td>Residual solvent and LiPF6 are driven off before water is added. This is the step that keeps hydrogen fluoride out of the leach.</td><td>Industrial pilots do this under vacuum or a low-temperature inert sweep. Harper’s review treats shredding as the moment anode and cathode become one powder, which is already true of bought black mass.</td><td>A jacketed vacuum dryer with a condenser and a caustic scrubber on the vent. Condensate is a hazardous solvent, not a drain. Dried powder goes to the leach.</td></tr>
+        <tr><td>2. Leach</td><td>Sulphuric acid dissolves the cathode oxides. Hydrogen peroxide reduces cobalt(III) and nickel(III) so they stay in solution. Graphite does not dissolve.</td><td>Kang 2010: 2 M acid, 6% peroxide, 60°C, 1 hour, 100 g/L, cobalt above 99%. Jha 2022: 2 M acid, 10% peroxide, 80°C, 4 hours, 50 g/L. NML’s mixed-chemistry note: 20–30% solids, 94–96% of the four metals. Peroxide is consumed; more is not automatically better.</td><td>Glass-lined or polypropylene reactor, 100–150 litres, jacket, condenser, variable-speed agitator, peroxide dosing pot, and a scrubbed vent. Slurry goes to the filter. Off-gas is oxygen and acid mist.</td></tr>
+        <tr class="alt"><td>3. Filter</td><td>Graphite, binder and any undissolved oxide stay on the cloth. The pregnant liquor moves on.</td><td>C-MET’s 10 kg batch is sized to produce about 100 litres of liquor, so the filter is a small press, not a plant press.</td><td>Polypropylene filter press, filtrate tank, and a wash so lithium is not left in the cake. Cake is graphite-rich residue. Liquor is the only stream that continues.</td></tr>
+        <tr><td>4. Drop iron, aluminium and copper</td><td>Raising pH precipitates these three as hydroxides. Cobalt and nickel start to fall if you go too far, which is why the 2022 paper abandoned precipitation as the main separation.</td><td>Kang 2010 adjusted to pH 6.5 for iron, aluminium and copper on a cobalt liquor. Treat that as the upper edge, not the setpoint, until your own titration shows where cobalt begins to drop.</td><td>A second agitated tank, alkali dosing pump, pH probe, and another small press. The cake is an impurity waste for the TSDF. The liquor should now be cobalt, nickel, manganese and lithium.</td></tr>
+        <tr class="alt"><td>5. Manganese and leftover impurities</td><td>D2EHPA in a kerosene diluent takes manganese, and remaining iron and aluminium, in preference to cobalt and nickel.</td><td>Jha 2022 ran this extraction before Cyanex 272, then stripped the loaded organic with 2 M sulphuric acid. NML’s mixed-chemistry flow is the same idea: sequential extraction, not one solvent for everything.</td><td>Two mixer-settlers for extraction and one for strip, in polypropylene or glass, on the order of NML’s 10-litre set. Loaded organic is stripped back to a manganese-rich sulphate. Raffinate carries cobalt, nickel and lithium.</td></tr>
+        <tr><td>6. Cobalt</td><td>Cyanex 272, partly converted to its sodium salt, takes cobalt and leaves nickel and lithium in the water.</td><td>Kang 2010: 0.4 M Cyanex 272, 50% saponified, equilibrium near pH 6, two stages, aqueous-to-organic 1:2, separation factor of cobalt over nickel and lithium near 750. Jha 2022: 1 M Cyanex 272, pH 5.75, 35°C, organic-to-aqueous 1:1, two stages for about 99.7% cobalt, then a cobalt-sulphate scrub so nickel comes back.</td><td>Two extraction stages, one scrub, one strip with sulphuric acid. Strip liquor is the cobalt sulphate that goes to the crystalliser. Nickel-lithium raffinate continues.</td></tr>
+        <tr class="alt"><td>7. Nickel</td><td>Nickel is what remains with lithium after cobalt is gone. It can be taken with another extractant, or precipitated as a hydroxide or carbonate once cobalt is out.</td><td>C-MET’s transferred product is nickel oxide, not nickel sulphate. NML’s note claims a nickel salt at 96–99.9% with iron, aluminium and copper absent. Pick sulphate if the buyer is a cathode precursor plant.</td><td>One more mixer-settler pair, or a precipitation tank and a press. Do not precipitate nickel while cobalt is still in the liquor.</td></tr>
+        <tr><td>8. Lithium</td><td>The raffinate is now a dilute lithium sulphate. It is concentrated, and sodium carbonate precipitates lithium carbonate. Sodium sulphate stays dissolved.</td><td>Harper’s review: lithium carbonate or lithium phosphate after the transition metals are gone. C-MET’s product is lithium carbonate. Recovery of lithium is the weak step in every paper, which is why the plan uses 90% and not 99%.</td><td>An evaporator, a precipitation tank, a centrifuge or press, and a hot wash. Crude carbonate often needs a second dissolution and precipitation before it is a product.</td></tr>
+        <tr class="alt"><td>9. Crystallise and dry</td><td>Cobalt, nickel and manganese sulphates are evaporated to a crystal, washed, and dried. Each lot gets its own assay before the bag is sealed.</td><td>Jha 2022 crystallised cobalt sulphate monohydrate at 99.9% from the strip liquor. C-MET stops at oxides and carbonate, purity at or above 98%. Battery-grade buyers ask for about 99% and a tight impurity list. Year one of this project sells the industrial grade if that list is missed.</td><td>Wiped or forced-circulation evaporator, crystalliser, centrifuge, tray or vacuum dryer, and a bagging scale. Mother liquor returns to the evaporator or the effluent plant.</td></tr>
+        <tr><td>10. Close the water and the solvent</td><td>Spent acid, wash water and the strip solutions are the effluent. Organic solvent is stored, reused, and eventually bled. NML states about 85% of the acid can be recovered on their flow.</td><td>Harper’s review names solvent volume and neutralisation cost as the reasons hydro plants stall. A pilot that sends every litre to a tanker will teach the wrong cost.</td><td>Caustic scrubber on every vent, a solvent storage tank in a bund, an effluent tank, and a small neutralisation and filter before anything is stored for the TSDF. No floor drain in the extraction room.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Kang, Senanayake, Sohn and Shin, Hydrometallurgy, 2010, cobalt sulphate from spent cells with Cyanex 272. Jha and colleagues, Metals, 2022, 99.9% cobalt sulphate from laptop batteries. Harper and colleagues, Nature, 2019. CSIR-NML technology note on mixed-chemistry salts, and NML’s pilot-facility sheet: 1 tonne a day dismantling, 100-litre extraction, 10-litre solvent extraction. C-MET expression of interest for the MeitY transfer, products lithium carbonate, cobalt oxide, manganese dioxide and nickel oxide.</p>
+
+    <h2>What to buy for this pilot</h2>
+    <p>Size the skid to the C-MET batch, 100 litres of liquor, not to the 1,000 tonne plant. LN Indtech’s black-mass pilot list is the Indian fabrication set: leach reactor, agitated tanks, filter, dosing, pumps, scrubber, precipitation tanks. NML’s public pilot splits the same duty into a 100-litre extractor and a 10-litre solvent train, which is the right proportion. Solvent extraction is a small, precise circuit. The leach is the bulky one.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Component</th><th>Pilot duty</th><th>Specification that matters</th></tr></thead>
+      <tbody>
+        <tr><td>Dry powder handling</td><td>One lot at a time</td><td>Sealed hopper, dust extraction, and a scale. Black mass is a fine powder and a skin and inhalation hazard.</td></tr>
+        <tr class="alt"><td>Vacuum dryer</td><td>The electrolyte step</td><td>Jacket, condenser, vacuum pump, and a scrubber on the vent. Solvent condensate collected as hazardous waste.</td></tr>
+        <tr><td>Leach reactor</td><td>100–150 litres working</td><td>Glass-lined steel or polypropylene, jacket for 60–80°C, condenser, agitator, peroxide dosing, rupture protection, and a scrubbed vent.</td></tr>
+        <tr class="alt"><td>Filter press</td><td>After leach and after impurity precipitation</td><td>Polypropylene plates, air blow, and a wash. Two duties can share one press if they never run together.</td></tr>
+        <tr><td>Impurity tank</td><td>pH adjustment</td><td>Agitated, alkali dosing with a metering pump, and a calibrated pH probe in the slurry, not in a side beaker.</td></tr>
+        <tr class="alt"><td>Mixer-settlers</td><td>Manganese, cobalt, and the strips</td><td>Start with NML’s 10-litre scale: two stages each for D2EHPA and Cyanex 272, plus scrub and strip. Variable organic-to-aqueous ratio. Organic hold tank in a bund.</td></tr>
+        <tr><td>Evaporator and crystalliser</td><td>Cobalt sulphate and lithium carbonate</td><td>Corrosion-resistant, with a condenser. Lithium precipitation wants a separate tank from the sulphate crystalliser.</td></tr>
+        <tr class="alt"><td>Centrifuge and dryer</td><td>The bag you sell</td><td>Wash liquor separated from product. Dryer vent back to the scrubber.</td></tr>
+        <tr><td>Scrubber</td><td>Every tank vent</td><td>Caustic circulation, packed bed, and a fan sized for the leach reactor relief, not for the room.</td></tr>
+        <tr class="alt"><td>Tanks</td><td>Liquor, raffinate, strip, solvent, effluent</td><td>Labelled, bunded, and never connected so a hose can send organic into the leach reactor.</td></tr>
+        <tr><td>Assay</td><td>Before payment and before sale</td><td>ICP-OES, or a contract lab if the instrument waits. A pilot without an assay is a mixing exercise.</td></tr>
+        <tr class="alt"><td>Room</td><td>About 2,500 square feet of process, C-MET’s split</td><td>Acid-resistant floor, no open drain, eyewash, secondary containment, solvent store cut off from the hot dryer, and the fire NOC written for both acid and kerosene.</td></tr>
+      </tbody>
+    </table></div>
+    <p>C-MET’s own estimate for this scale is about ₹50 lakh of process equipment, excluding land, civil works and utilities, in roughly 2,500 square feet once black-mass making is included. Buying black mass rather than whole batteries deletes the shredder and keeps the dryer, the leach and the solvent train. That is still the ₹50 lakh class of skid, not the ₹40–100 crore commercial plant, and not a catalogue line advertised under ₹15 lakh.</p>
+
+    <h2>How a campaign is run</h2>
+    <div class="wrap"><table>
+      <thead><tr><th>Day</th><th>Work</th><th>The record that has to exist</th></tr></thead>
+      <tbody>
+        <tr><td>Before the week</td><td>One chemistry only. Assay the powder. Charge the organic solvents and prove the phase split with a litre of real leach liquor in a glass settler.</td><td>ICP of the feed. A note of which solvent is in which settler.</td></tr>
+        <tr class="alt"><td>Leach day</td><td>Dry, leach on the published window for that chemistry, filter, wash the cake, and assay the liquor and the graphite.</td><td>Mass in, liquor volume, and the four metals in and out. Recovery is calculated here, not at the bagging scale.</td></tr>
+        <tr><td>Separation day</td><td>Impurity precipitation, then manganese, cobalt, nickel, then lithium. Strip each organic the same day so the solvent can be reused.</td><td>pH at each transfer. Organic-to-aqueous ratio. Assay of every raffinate, not only the product.</td></tr>
+        <tr class="alt"><td>Product day</td><td>Crystallise, wash, dry, and bag one salt at a time. Mother liquors go back or to the effluent tank, not to the next salt.</td><td>Bag weight, moisture, and an impurity list. This is the lot a buyer, and later the EPR portal, will ask for.</td></tr>
+        <tr><td>After the week</td><td>Neutralise the effluent, inventory the solvent, and write what did not match the paper. Change one setpoint only for the next campaign.</td><td>A one-page mass balance. If cobalt in the feed does not equal cobalt in the sulphate plus cobalt in the wastes, the pilot has not worked.</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Run this skid under the C-MET or NML hand-holding, inside a TSPCB consent, with the residue named to Dundigal or GEPIL. The commercial 1,000 tonne plant is a different purchase, made only after this mass balance closes.</p>
+  </section>
+
+  <footer>
+    <p>Source canvas: <a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-hydromet-salts.canvas.tsx">hyderabad-hydromet-salts.canvas.tsx</a>. This page is the same four sections: Hydromet salts, Hyderabad profit path, Funding plan, and Pilot plant.</p>
+  </footer>
+</main>
+<script>
+const USD = 85;
+const LI2CO3 = 11.758 * USD;
+const NISO4 = 3.618 * USD;
+const COSO4 = 10.314 * USD;
+const MN = 181;
+const ASSAY = {
+  nmc: { li: 0.04, ni: 0.1, co: 0.08, mn: 0.05, label: "NMC" },
+  lco: { li: 0.06, ni: 0.01, co: 0.18, mn: 0, label: "LCO" },
+  lfp: { li: 0.04, ni: 0, co: 0, mn: 0, label: "LFP" },
+};
+function revenue(chem) {
+  const a = ASSAY[chem];
+  const li = ((a.li * 0.9) / 0.188) * LI2CO3;
+  const ni = ((a.ni * 0.99) / 0.223) * NISO4;
+  const co = ((a.co * 0.99) / 0.21) * COSO4;
+  const mn = a.mn * 0.95 * MN;
+  return { li, ni, co, mn, total: li + ni + co + mn };
+}
+function inr(n) { return "₹" + Math.round(n).toLocaleString("en-IN"); }
+function cr(rupees) {
+  const v = rupees / 1e7;
+  const sign = v < 0 ? "−" : "";
+  return sign + "₹" + Math.abs(v).toFixed(1) + " cr";
+}
+function eprPerKg(mode) {
+  const a = ASSAY.nmc;
+  const li = mode === "floor" ? 720 : 2400;
+  const other = mode === "ceiling" ? 555 : 166;
+  return a.li * 0.9 * li + (a.ni * 0.99 + a.co * 0.99 + a.mn * 0.95) * other;
+}
+const state = { chem: "nmc", buy: 350, real: 85, conv: 50, util: 70, capex: 100, epr: "scarce" };
+
+function paintSalts() {
+  const names = ["Lithium carbonate", "Nickel sulphate", "Cobalt sulphate", "Manganese"];
+  const series = [
+    ["NMC", revenue("nmc"), ""],
+    ["LCO", revenue("lco"), "lco"],
+    ["LFP", revenue("lfp"), "lfp"],
+  ];
+  const max = Math.max(...series.flatMap((s) => [s[1].li, s[1].ni, s[1].co, s[1].mn]));
+  const host = document.getElementById("salt-bars");
+  host.innerHTML = "";
+  series.forEach(([label, v, cls]) => {
+    ["li", "ni", "co", "mn"].forEach((k, i) => {
+      const row = document.createElement("div");
+      row.className = "bar-row";
+      const pct = max ? (v[k] / max) * 100 : 0;
+      row.innerHTML = "<span>" + label + " " + names[i] + "</span><div class='track'><div class='fill " + cls + "' style='width:" + pct + "%'></div></div><span>" + Math.round(v[k]) + "</span>";
+      host.appendChild(row);
+    });
+  });
+  document.getElementById("stat-nmc").textContent = inr(revenue("nmc").total);
+  document.getElementById("stat-lco").textContent = inr(revenue("lco").total);
+  document.getElementById("stat-lfp").textContent = inr(revenue("lfp").total);
+}
+
+function paintEconomics() {
+  const full = revenue(state.chem);
+  const realised = (full.total * state.real) / 100;
+  const spread = realised - state.buy - state.conv;
+  const tonnes = 1000 * (state.util / 100);
+  const ebitda = tonnes * 1000 * spread;
+  const feed = tonnes * 1000 * state.buy;
+  const conversion = tonnes * 1000 * state.conv;
+  const sales = tonnes * 1000 * realised;
+  const payback = ebitda > 0 ? (state.capex / (ebitda / 1e7)).toFixed(1) + " yr" : "None";
+  const breakeven = Math.round(realised - state.conv);
+  document.getElementById("e-tonnes").textContent = Math.round(tonnes).toLocaleString("en-IN") + " t";
+  document.getElementById("e-revkg").textContent = inr(realised);
+  const margin = document.getElementById("e-margin");
+  margin.textContent = cr(ebitda);
+  margin.className = ebitda >= 0 ? "good" : "bad";
+  document.getElementById("e-pay").textContent = payback;
+  document.getElementById("e-pay-label").textContent = "Payback on ₹" + state.capex + " cr";
+  const rows = [
+    ["Salt revenue", cr(sales), ASSAY[state.chem].label + ", " + state.real + "% of the China price"],
+    ["Black mass", cr(-feed), "₹" + state.buy + "/kg delivered and assayed"],
+    ["Conversion", cr(-conversion), "₹" + state.conv + "/kg, excluding feedstock"],
+    ["Cash margin", cr(ebitda), "Before depreciation, interest and tax"],
+    ["Breakeven buy", inr(breakeven) + "/kg", "Spread is zero at this delivered price"],
+  ];
+  document.getElementById("e-rows").innerHTML = rows.map((r, i) => "<tr class='" + (i % 2 ? "alt" : "") + "'><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>").join("");
+  document.getElementById("e-foot").textContent = "Default is NMC, ₹350/kg, 85% realisation, ₹50/kg conversion, 70% utilisation, ₹100 crore plant. LFP at a realistic ₹80–130/kg buy is kinder than the ₹200 button, and it is still a lithium-only business. At full price its salt value is about " + inr(revenue("lfp").total) + " per kg.";
+}
+
+function paintEpr() {
+  const fullMetal = revenue("nmc").total;
+  const realised = fullMetal * 0.85;
+  const metalSpread = realised - 350 - 50;
+  const epr = state.epr === "none" ? 0 : eprPerKg(state.epr);
+  const tonnes = 700;
+  const metalCr = tonnes * 1000 * metalSpread;
+  const eprCr = tonnes * 1000 * epr;
+  const total = metalCr + eprCr;
+  document.getElementById("p-metal").textContent = cr(metalCr);
+  const e = document.getElementById("p-epr");
+  e.textContent = cr(eprCr);
+  e.className = eprCr > 0 ? "good" : "";
+  const t = document.getElementById("p-total");
+  t.textContent = cr(total);
+  t.className = total > 0 ? "good" : "bad";
+  document.getElementById("p-pay").textContent = total > 0 ? (100 / (total / 1e7)).toFixed(1) + " yr" : "None";
+  document.getElementById("p-note").textContent = "Certificate in this switch is ₹" + Math.round(epr) + "/kg. If the seller raises the powder price by that amount, the gain is zero.";
+}
+
+function paintMargins() {
+  const rows = [["RecycleKaro", 10.3], ["Gravita", 8.1], ["Lohum", 4], ["Attero", 1.5], ["BatX", -22.8]];
+  const host = document.getElementById("margin-bars");
+  host.innerHTML = "";
+  rows.forEach(([name, v]) => {
+    const row = document.createElement("div");
+    row.className = "bar-row";
+    const width = Math.min(100, Math.abs(v) / 30 * 100);
+    row.innerHTML = "<span>" + name + "</span><div class='track'><div class='fill' style='width:" + width + "%'></div></div><span>" + v + "%</span>";
+    host.appendChild(row);
+  });
+}
+
+document.querySelectorAll("nav button").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("nav button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    btn.setAttribute("aria-pressed", "true");
+    document.querySelectorAll(".sheet").forEach((s) => s.classList.remove("active"));
+    document.getElementById(btn.dataset.sheet).classList.add("active");
+  });
+});
+document.querySelectorAll("[data-k]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const k = btn.dataset.k;
+    state[k] = k === "chem" ? btn.dataset.v : Number(btn.dataset.v);
+    document.querySelectorAll("[data-k='" + k + "']").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    btn.setAttribute("aria-pressed", "true");
+    paintEconomics();
+  });
+});
+document.querySelectorAll("[data-epr]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.epr = btn.dataset.epr;
+    document.querySelectorAll("[data-epr]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    btn.setAttribute("aria-pressed", "true");
+    paintEpr();
+  });
+});
+paintSalts();
+paintEconomics();
+paintEpr();
+paintMargins();
+</script>
 </body>
 </html>
