@@ -31,21 +31,23 @@
       margin: 0.95rem 0 0.15rem;
     }
     table { width: 100%; border-collapse: collapse; }
-    td { padding: 0.22rem 0; vertical-align: baseline; }
+    td { padding: 0.28rem 0; vertical-align: baseline; }
     td.num {
-      width: 1.8rem;
+      width: 1%;
+      padding-right: 0.7rem;
       color: var(--chip);
       font: 0.72rem/1 system-ui, sans-serif;
+      white-space: nowrap;
     }
+    td.name { width: 1%; white-space: nowrap; }
     td.name a { color: inherit; text-decoration: none; }
     td.name a:hover { text-decoration: underline; }
-    td.gap { width: 99%; }
     td.gap span {
       display: block;
       border-bottom: 1px dotted var(--line);
-      margin: 0 0.55rem 0.28rem;
+      margin: 0 0.7rem 0.28rem;
     }
-    td.chips { white-space: nowrap; text-align: right; }
+    td.chips { width: 1%; white-space: nowrap; text-align: right; }
     .chip {
       display: inline-block;
       background: var(--chip);
