@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Black mass to salts: read in this order</title>
+  <style>
+    :root { --bg: #f3eadc; --ink: #2c2416; --muted: #6b5e4e; --line: #e4d9c8; --card: #faf6ef; --chip: #b42318; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Iowan Old Style", Palatino, Georgia, serif; }
+    main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    h1 { font-size: 1.55rem; line-height: 1.2; margin: 0.8rem 0 0.5rem; }
+    h2 { font-size: 1.15rem; margin: 1.8rem 0 0.4rem; }
+    p { margin: 0.45rem 0; }
+    .lede, .note { color: var(--muted); }
+    a.chip, .back {
+      display: inline-block; background: var(--chip); color: #fff; text-decoration: none;
+      font: 0.75rem/1.2 system-ui, sans-serif; padding: 0.22rem 0.55rem; border-radius: 999px; margin: 0 0.25rem 0.25rem 0;
+    }
+    .chip.quiet { background: transparent; color: var(--chip); border: 1px solid var(--chip); }
+    ol { padding-left: 1.2rem; }
+    li { margin: 0.7rem 0; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 0.92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-size: 0.78rem; font-weight: 600; }
+    code { font-size: 0.86em; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">All canvases</a>
+  <h1>Black mass to salts: read in this order</h1>
+  <p class="lede">The five PDFs in this folder are the journal files. Two further papers are free in a browser and were never saved here. The same note is in <a href="READ-THIS-FIRST.md">READ-THIS-FIRST.md</a>.</p>
+
+  <div class="wrap">
+  <table>
+    <thead><tr><th>Read</th><th>Paper</th><th>Open</th><th>Core technique</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Lo Sardo and others, Processes, 2025</td><td><a class="chip" href="04-lo-sardo-2025-recycling-routes-review.pdf">PDF</a><a class="chip quiet" href="https://www.mdpi.com/2227-9717/13/4/950">Browser</a></td><td>Map of the plant. Discharge, shredding, black mass, then pyro, hydro, or direct recycling.</td></tr>
+      <tr><td>2</td><td>Botelho Junior and others, Metals, 2021</td><td><a class="chip" href="05-cobalt-recovery-critical-review-2021.pdf">PDF</a><a class="chip quiet" href="https://www.mdpi.com/2075-4701/11/12/1999">Browser</a></td><td>Why cobalt(III) does not dissolve until a reductant converts it to cobalt(II).</td></tr>
+      <tr><td>3</td><td>Urbańska, Minerals, 2020</td><td><a class="chip" href="06-reducer-assisted-leaching-2020.pdf">PDF</a><a class="chip quiet" href="https://www.mdpi.com/2075-163X/10/6/555">Browser</a></td><td>The leach. Sulphuric acid plus hydrogen peroxide, or an organic acid that is its own reductant.</td></tr>
+      <tr><td>4</td><td>Meshram, Virolainen, Abhilash and Sainio, Metals, 2022</td><td><a class="chip" href="02-meshram-2022-cobalt-sulfate-solvent-extraction.pdf">PDF</a><a class="chip quiet" href="https://www.mdpi.com/2075-4701/12/6/1056">Browser</a></td><td>D2EHPA pulls manganese. Cyanex 272 pulls cobalt away from nickel. Precipitation fails because the metals fall out together.</td></tr>
+      <tr><td>5</td><td>Biswas and others, Metals, 2023</td><td><a class="chip" href="03-biswas-2023-sulfation-roasting-lco-black-mass.pdf">PDF</a><a class="chip quiet" href="https://www.mdpi.com/2075-4701/13/2/358">Browser</a></td><td>A different front end. Sulphur dioxide and oxygen near 850°C. Graphite left in the powder helps.</td></tr>
+      <tr><td>6</td><td>Bhar, Ghosh and Martha, RSC Sustainability, 2023. Not saved as a file.</td><td><a class="chip" href="https://doi.org/10.1039/D3SU00086A">Browser</a></td><td>How a cell becomes black mass. Written at IIT Hyderabad. Open access.</td></tr>
+      <tr><td>7</td><td>Kumar, Kaushal and others, Bulletin of Materials Science, 2025. Not saved as a file.</td><td><a class="chip" href="https://www.ias.ac.in/article/fulltext/boms/048/00/0010">Browser</a></td><td>Hyderabad black mass. Roast, dissolve lithium in water as carbonate, then lime converts it to hydroxide.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>The chemistry, in the order the plant runs</h2>
+  <p>The cathode is already an oxide. In a phone battery it is mostly LiCoO2. Cobalt in that crystal is cobalt(III). Sulphuric acid can pull lithium out as Li+. Cobalt(III) oxide does not dissolve properly until something reduces it to cobalt(II). Hydrogen peroxide is that reductant. The leach that Meshram and Urbańska both run is:</p>
+  <p>2 LiCoO2 + 3 H2SO4 + H2O2 → Li2SO4 + 2 CoSO4 + 4 H2O + O2</p>
+  <p>Nickel and manganese in an NMC cathode need the same reduction. Nickel(III) and manganese(IV) become nickel(II) and manganese(II) sulphates. Lithium still dissolves more easily than cobalt, which is why one beaker can report nearly complete lithium recovery and a weaker cobalt number.</p>
+  <p>The liquor now holds every metal ion, plus iron, aluminium and copper from the foils. Adding sodium hydroxide raises the pH and the metals precipitate as hydroxides. Their hydroxide solubilities overlap, so they fall out together. That mixture is not a saleable sulphate. Meshram measured this and abandoned it.</p>
+  <p>Solvent extraction separates them one at a time. The extractant is dissolved in kerosene. It is an organic acid. At a chosen pH it swaps its hydrogen ion for one metal ion and carries that metal into the kerosene layer. The other metals stay in the water.</p>
+  <p>D2EHPA, a phosphoric acid, takes manganese first, at lower pH. A little cobalt goes with it and is scrubbed back with a manganese sulphate solution. Cyanex 272, a phosphinic acid, then takes cobalt and leaves nickel in the water. Loaded kerosene is stripped with sulphuric acid, which reverses the swap and returns a clean cobalt sulphate solution. Evaporation crystallises CoSO4·7H2O or, in Meshram’s case, the monohydrate. Nickel sulphate is crystallised from what remains, or extracted later at a higher pH. Lithium, which the extractants leave behind, is precipitated last with sodium carbonate as Li2CO3.</p>
+  <p>Roasting is the other way to make a sulphate. Biswas heats black mass in sulphur dioxide and oxygen near 850°C. The gas converts lithium and cobalt oxides into Li2SO4 and CoSO4, and those salts dissolve in plain water. Graphite in the powder reduces the oxide on the way, so cobalt sulphate forms faster. Remove the graphite first and cobalt recovery collapses. That is a gas-solid reaction, not the acid leach above.</p>
+
+  <h2>The process in one pass</h2>
+  <p>A lithium-ion cell is a roll of coated foils. The cathode coating holds lithium, and either cobalt (LCO, typical of phones), or nickel, manganese and cobalt together (NMC). The anode coating is graphite. Aluminium foil carries the cathode. Copper foil carries the anode.</p>
+  <p>Shredding, sieving and magnetic separation strip off the steel case, the plastics, and much of the copper and aluminium. What remains is a black powder: cathode oxide plus graphite. That powder is black mass. It is the feed for a salt plant. It is not one chemical. A phone-battery lot and an NMC lot do not leach the same way.</p>
+  <p>The metals in the cathode are already oxidised. Sulphuric acid alone dissolves them slowly. A reductant, usually hydrogen peroxide, pulls cobalt and nickel down to a form the acid can dissolve. Lithium dissolves more easily than cobalt. That is why a paper can report 99% lithium and a much lower cobalt recovery from the same leach.</p>
+  <p>The leach liquor then holds lithium, nickel, cobalt, manganese, and the impurities that ruin a sale: iron, aluminium and copper. Raising the pH and precipitating everything at once does not give separate, pure salts. The metals come out together. Solvent extraction is the step that separates them. An organic reagent, dissolved in kerosene, grabs one metal at a controlled pH and leaves the others in the water. The loaded organic is then stripped with acid to give a clean solution of that one metal. Evaporation or precipitation turns the clean solution into a salt: cobalt sulphate, nickel sulphate, or lithium carbonate.</p>
+  <p>Purity is the product. A mixed sulphate can be cheap. A sulphate a cathode-precursor buyer will take has to be free of the other metals at the level of a few parts per million. The Meshram paper is the one that shows this with a real laptop-battery leach liquor and a measured cobalt sulphate.</p>
+  <p>Graphite does not dissolve in the acid leach. It stays in the filter cake. It is 15–25% of black mass and is worth nothing until someone shows it can be used again as anode. In a roasting process, the same graphite is not inert: it changes how cobalt converts. The Biswas paper is the demonstration.</p>
+
+  <h2>The five files</h2>
+  <ol>
+    <li><code>04-lo-sardo-2025-recycling-routes-review.pdf</code>. Lo Sardo, Cacciatore, Cappuccino, Aiello and Napoli, Processes, 2025, 13, 950. <a href="https://doi.org/10.3390/pr13040950">doi.org/10.3390/pr13040950</a>. The map. Read this first and skip the sections on new battery chemistries.</li>
+    <li><code>05-cobalt-recovery-critical-review-2021.pdf</code>. Botelho Junior, Stopic, Friedrich, Tenório and Espinosa, Metals, 2021, 11, 1999. <a href="https://doi.org/10.3390/met11121999">doi.org/10.3390/met11121999</a>. Why cobalt pays for the plant, and a table of leach conditions. Use the table as a menu, not as a recipe for your lot.</li>
+    <li><code>06-reducer-assisted-leaching-2020.pdf</code>. Weronika Urbańska, Minerals, 2020, 10, 555. <a href="https://doi.org/10.3390/min10060555">doi.org/10.3390/min10060555</a>. What changes when the reductant changes. This is the experiment the first month in the lab should copy, on your own black mass.</li>
+    <li><code>02-meshram-2022-cobalt-sulfate-solvent-extraction.pdf</code>. Pratima Meshram, Sami Virolainen, Abhilash and Tuomo Sainio, Metals, 2022, 12, 1056. <a href="https://doi.org/10.3390/met12061056">doi.org/10.3390/met12061056</a>. CSIR-NML. Laptop cathode, 58% cobalt. Precipitation failed. D2EHPA and Cyanex 272 produced cobalt sulphate monohydrate reported at 99.9%. The feed is unusually rich in cobalt.</li>
+    <li><code>03-biswas-2023-sulfation-roasting-lco-black-mass.pdf</code>. Jayasree Biswas and co-authors, Metals, 2023, 13, 358. <a href="https://doi.org/10.3390/met13020358">doi.org/10.3390/met13020358</a>. Industrial LCO-rich black mass, about 27% cobalt. Roasting then water leaching recovered 99.51% of the lithium and 61.21% of the cobalt. Leaving the graphite in more than tripled cobalt extraction versus burning it off first.</li>
+  </ol>
+
+  <h2>Free in a browser, not saved as a file</h2>
+  <ul>
+    <li>Madhushri Bhar, Shuvajit Ghosh, Satheesh Krishnamurthy, Y. Kaliprasad and Surendra K. Martha, “A review on spent lithium-ion battery recycling: from collection to black mass recovery,” RSC Sustainability, 2023, 1, 1150–1167. <a href="https://doi.org/10.1039/D3SU00086A">doi.org/10.1039/D3SU00086A</a>. Written at IIT Hyderabad.</li>
+    <li>Anoop S. Kumar and co-authors at C-MET Hyderabad, “Recovery of lithium hydroxide from discarded lithium-ion batteries,” Bulletin of Materials Science, 2025, 48:10. <a href="https://doi.org/10.1007/s12034-024-03356-4">doi.org/10.1007/s12034-024-03356-4</a>. Full text: <a href="https://www.ias.ac.in/article/fulltext/boms/048/00/0010">ias.ac.in</a>. Hyderabad black mass, lithium carbonate near 99%, then lithium hydroxide monohydrate reported at 99.8%. Read the impurity table.</li>
+  </ul>
+
+  <h2>Paid papers worth requesting from a library</h2>
+  <ul>
+    <li>Manis Kumar Jha and co-authors, Waste Management, 2013. Mobile-phone cathode, 2 M sulphuric acid plus hydrogen peroxide, 99.1% lithium, 70% cobalt. <a href="https://pubmed.ncbi.nlm.nih.gov/23773705/">pubmed.ncbi.nlm.nih.gov/23773705</a></li>
+    <li>Rukshana Parween and co-authors, Separation and Purification Technology, 2025, 364, 132325. <a href="https://doi.org/10.1016/j.seppur.2025.132325">doi.org/10.1016/j.seppur.2025.132325</a>. Separation of iron, copper, nickel, cobalt, manganese and lithium from a real leach liquor.</li>
+    <li>Amit Barnwal and co-authors, Separation and Purification Technology, 2026. <a href="https://doi.org/10.1016/j.seppur.2026.137059">doi.org/10.1016/j.seppur.2026.137059</a>. Nickel sulphate hexahydrate at 99.26% from industrial NMC111 leach liquor.</li>
+    <li>Satyaswini Sahu and co-authors, ACS Sustainable Chemistry &amp; Engineering, 2026. <a href="https://doi.org/10.1021/acssuschemeng.6c07076">doi.org/10.1021/acssuschemeng.6c07076</a>. Mild-acid leach, oxalate precipitation, regenerated NMC622 cycled in a cell.</li>
+    <li>Shally Gupta, Kamal Kishore Pant and Glen Corder, Journal of Cleaner Production, 2024. <a href="https://doi.org/10.1016/j.jclepro.2024.142624">doi.org/10.1016/j.jclepro.2024.142624</a></li>
+    <li>Nishu Choudhary and co-authors, Green Chemistry, 2025. <a href="https://doi.org/10.1039/d5gc00054h">doi.org/10.1039/d5gc00054h</a>. Room-temperature precipitation, with the effluent recycled.</li>
+  </ul>
+  <p class="note">These five PDFs are the open MDPI versions already cited above. Direct PDF links from the publisher: add <code>/pdf</code> to any of the five MDPI article addresses.</p>
+</main>
+</body>
+</html>
