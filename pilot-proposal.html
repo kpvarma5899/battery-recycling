@@ -9,7 +9,7 @@
     body { margin: 0; font: 11pt/1.35 "Iowan Old Style", Palatino, Georgia, serif; color: #2c2416; background: #f3eadc; }
     .back { font: 0.75rem/1.2 system-ui, sans-serif; display: inline-block; margin: 0 0 4mm; background: #b42318; color: #fff; text-decoration: none; padding: 0.22rem 0.55rem; border-radius: 999px; }
     @media print { .back { display: none; } }
-    main { max-width: 188mm; margin: 0 auto; padding: 12mm 14mm; }
+    main { width: 100%; max-width: none; margin: 0; padding: 1.1rem 1.4rem 2rem; }
     h1 { font-size: 15.5pt; line-height: 1.2; margin: 0 0 2mm; }
     .meta { color: #44403c; font-size: 10pt; margin: 0 0 3mm; }
     h2 { font-size: 11pt; margin: 3.2mm 0 1mm; }
@@ -20,7 +20,7 @@
     th, td { text-align: left; vertical-align: top; padding: 1mm 1.5mm; border-bottom: 0.3pt solid #d6d3d1; }
     th { font-size: 9pt; color: #57534e; font-weight: 600; }
     .note { font-size: 9pt; color: #44403c; }
-    @media print { main { padding: 0; max-width: none; } }
+    @media print { main { padding: 0; max-width: 188mm; margin: 0 auto; } }
   </style>
 </head>
 <body>

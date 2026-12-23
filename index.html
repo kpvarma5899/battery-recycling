@@ -3,181 +3,165 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Index — Hyderabad battery recycling</title>
+  <title>Contents — Hyderabad battery recycling</title>
   <style>
     :root {
       --bg: #f3eadc;
       --ink: #2c2416;
       --muted: #6b5e4e;
-      --line: #e0d3c0;
+      --line: #c9b79a;
       --chip: #b42318;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      min-height: 100vh;
       background: var(--bg);
       color: var(--ink);
-      font: 17px/1.45 "Iowan Old Style", Palatino, Georgia, serif;
+      font: 16px/1.35 "Iowan Old Style", Palatino, Georgia, serif;
     }
-    main { max-width: 40rem; margin: 0 auto; padding: 3.2rem 1.25rem 4rem; }
-    h1 { font-size: 1.35rem; font-weight: 600; margin: 0; }
-    .lede { margin: 0.35rem 0 2rem; color: var(--muted); font-size: 0.95rem; }
+    main { padding: 1.1rem 1.4rem 2rem; }
+    h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 0.7rem; }
     h2 {
       font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
-      margin: 1.6rem 0 0.2rem;
+      margin: 0.95rem 0 0.15rem;
     }
-    ol { list-style: none; margin: 0; padding: 0; counter-reset: item; }
-    li {
-      counter-increment: item;
-      display: grid;
-      grid-template-columns: 1.6rem 1fr;
-      gap: 0.15rem 0.55rem;
-      padding: 0.7rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-    li::before {
-      content: counter(item, decimal-leading-zero);
-      grid-row: 1 / span 2;
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 0.22rem 0; vertical-align: baseline; }
+    td.num {
+      width: 1.8rem;
       color: var(--chip);
-      font: 0.75rem/1.7 system-ui, sans-serif;
-      padding-top: 0.12rem;
+      font: 0.72rem/1 system-ui, sans-serif;
     }
-    .title { font-size: 1.02rem; }
-    .title a { color: inherit; }
-    p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem; }
-    .chips { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.4rem; }
+    td.name a { color: inherit; text-decoration: none; }
+    td.name a:hover { text-decoration: underline; }
+    td.gap { width: 99%; }
+    td.gap span {
+      display: block;
+      border-bottom: 1px dotted var(--line);
+      margin: 0 0.55rem 0.28rem;
+    }
+    td.chips { white-space: nowrap; text-align: right; }
     .chip {
       display: inline-block;
       background: var(--chip);
       color: #fff;
       font: 0.68rem/1.2 system-ui, sans-serif;
-      padding: 0.14rem 0.45rem;
+      padding: 0.1rem 0.42rem;
       border-radius: 999px;
       text-decoration: none;
+      margin-left: 0.25rem;
     }
-    footer { margin-top: 1.8rem; color: var(--muted); font-size: 0.85rem; }
+    footer { margin-top: 1rem; color: var(--muted); font-size: 0.82rem; }
     footer a { color: var(--chip); }
   </style>
 </head>
 <body>
 <main>
-  <h1>Index</h1>
-  <p class="lede">Hyderabad battery recycling. Open a title to read it.</p>
+  <h1>Contents</h1>
 
   <h2>Canvases</h2>
-  <ol>
-    <li>
-      <div>
-        <div class="title"><a href="hydromet.html">Hydromet plant: black mass to nickel, cobalt and lithium salts</a></div>
-        <p>Salt values, a 1,000 tpa cash model, the funding plan, and the pilot sequence.</p>
-        <div class="chips">
-          <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-hydromet-salts.canvas.tsx">Source</a>
-          <span class="chip">Salts</span>
-          <span class="chip">Funding</span>
-          <span class="chip">Pilot</span>
-        </div>
-      </div>
-    </li>
-    <li>
-      <div>
-        <div class="title"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-profit-path.canvas.tsx">How this plant makes more money</a></div>
-        <p>FY25 margins, and what the EPR certificate adds on 700 tonnes of NMC.</p>
-        <div class="chips">
-          <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-profit-path.canvas.tsx">Source</a>
-          <span class="chip">Profit</span>
-          <span class="chip">EPR</span>
-        </div>
-      </div>
-    </li>
-    <li>
-      <div>
-        <div class="title"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-battery-recycling-plan.canvas.tsx">Hyderabad battery recycling: research plan</a></div>
-        <p>Mechanical plant. The spread holds only while scrap stays under about ₹233 per kg.</p>
-        <div class="chips">
-          <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-battery-recycling-plan.canvas.tsx">Source</a>
-          <span class="chip">Mechanical</span>
-        </div>
-      </div>
-    </li>
-    <li>
-      <div>
-        <div class="title"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/black-mass-to-salts.canvas.tsx">Black mass to salts, and then to metal</a></div>
-        <p>One leach, then six separations in the order the impurity limits require.</p>
-        <div class="chips">
-          <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/black-mass-to-salts.canvas.tsx">Source</a>
-          <span class="chip">Flowsheet</span>
-        </div>
-      </div>
-    </li>
-    <li>
-      <div>
-        <div class="title"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/product-buyers.canvas.tsx">What this plant can sell, and who buys it</a></div>
-        <p>Battery salt, industrial salt, or a mixed intermediate, on 1,000 tpa of NMC.</p>
-        <div class="chips">
-          <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/product-buyers.canvas.tsx">Source</a>
-          <span class="chip">Buyers</span>
-        </div>
-      </div>
-    </li>
-    <li>
-      <div>
-        <div class="title"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/salt-buyers-and-success-tests.canvas.tsx">Salts we can sell, and the test that counts as success</a></div>
-        <p>What to tell a college, the product list, and the buyers for one NMC lot and one LCO lot.</p>
-        <div class="chips">
-          <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/salt-buyers-and-success-tests.canvas.tsx">Source</a>
-          <span class="chip">Tests</span>
-        </div>
-      </div>
-    </li>
-    <li>
-      <div>
-        <div class="title"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/who-to-approach.canvas.tsx">Who to approach, ranked for this plant</a></div>
-        <p>Ranked by whether they can separate the metals, not by title.</p>
-        <div class="chips">
-          <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/who-to-approach.canvas.tsx">Source</a>
-          <span class="chip">People</span>
-        </div>
-      </div>
-    </li>
-    <li>
-      <div>
-        <div class="title"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/reading-list.canvas.tsx">Read the chemistry, one paper at a time</a></div>
-        <p>Open papers first, then the ones a library has to fetch.</p>
-        <div class="chips">
-          <a class="chip" href="papers/">Reading note</a>
-          <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/reading-list.canvas.tsx">Source</a>
-          <span class="chip">Papers</span>
-        </div>
-      </div>
-    </li>
-  </ol>
+  <table>
+    <tr>
+      <td class="num">01</td>
+      <td class="name"><a href="hydromet.html">Hydromet plant: black mass to nickel, cobalt and lithium salts</a></td>
+      <td class="gap"><span></span></td>
+      <td class="chips">
+        <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-hydromet-salts.canvas.tsx">Source</a>
+        <span class="chip">Salts</span>
+        <span class="chip">Funding</span>
+        <span class="chip">Pilot</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="num">02</td>
+      <td class="name"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-profit-path.canvas.tsx">How this plant makes more money</a></td>
+      <td class="gap"><span></span></td>
+      <td class="chips">
+        <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-profit-path.canvas.tsx">Source</a>
+        <span class="chip">Profit</span>
+        <span class="chip">EPR</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="num">03</td>
+      <td class="name"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-battery-recycling-plan.canvas.tsx">Hyderabad battery recycling: research plan</a></td>
+      <td class="gap"><span></span></td>
+      <td class="chips">
+        <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-battery-recycling-plan.canvas.tsx">Source</a>
+        <span class="chip">Mechanical</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="num">04</td>
+      <td class="name"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/black-mass-to-salts.canvas.tsx">Black mass to salts, and then to metal</a></td>
+      <td class="gap"><span></span></td>
+      <td class="chips">
+        <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/black-mass-to-salts.canvas.tsx">Source</a>
+        <span class="chip">Flowsheet</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="num">05</td>
+      <td class="name"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/product-buyers.canvas.tsx">What this plant can sell, and who buys it</a></td>
+      <td class="gap"><span></span></td>
+      <td class="chips">
+        <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/product-buyers.canvas.tsx">Source</a>
+        <span class="chip">Buyers</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="num">06</td>
+      <td class="name"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/salt-buyers-and-success-tests.canvas.tsx">Salts we can sell, and the test that counts as success</a></td>
+      <td class="gap"><span></span></td>
+      <td class="chips">
+        <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/salt-buyers-and-success-tests.canvas.tsx">Source</a>
+        <span class="chip">Tests</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="num">07</td>
+      <td class="name"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/who-to-approach.canvas.tsx">Who to approach, ranked for this plant</a></td>
+      <td class="gap"><span></span></td>
+      <td class="chips">
+        <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/who-to-approach.canvas.tsx">Source</a>
+        <span class="chip">People</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="num">08</td>
+      <td class="name"><a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/reading-list.canvas.tsx">Read the chemistry, one paper at a time</a></td>
+      <td class="gap"><span></span></td>
+      <td class="chips">
+        <a class="chip" href="papers/">Reading note</a>
+        <a class="chip" href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/reading-list.canvas.tsx">Source</a>
+        <span class="chip">Papers</span>
+      </td>
+    </tr>
+  </table>
 
   <h2>Notes</h2>
-  <ol>
-    <li>
-      <div>
-        <div class="title"><a href="papers/">Black mass to salts: read in this order</a></div>
-        <p>Five journal PDFs, two Hyderabad papers that stay in the browser, and the chemistry in plant order.</p>
-        <div class="chips">
-          <a class="chip" href="papers/READ-THIS-FIRST.md">Note</a>
-          <span class="chip">PDFs</span>
-        </div>
-      </div>
-    </li>
-    <li>
-      <div>
-        <div class="title"><a href="pilot-proposal.html">Pilot plant proposal: 2 tonnes a day</a></div>
-        <p>What the pilot makes, what may be exported, and what the institute is asked to deliver.</p>
-        <div class="chips">
-          <span class="chip">Proposal</span>
-        </div>
-      </div>
-    </li>
-  </ol>
+  <table>
+    <tr>
+      <td class="num">09</td>
+      <td class="name"><a href="papers/">Black mass to salts: read in this order</a></td>
+      <td class="gap"><span></span></td>
+      <td class="chips">
+        <a class="chip" href="papers/READ-THIS-FIRST.md">Note</a>
+        <span class="chip">PDFs</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="num">10</td>
+      <td class="name"><a href="pilot-proposal.html">Pilot plant proposal: 2 tonnes a day</a></td>
+      <td class="gap"><span></span></td>
+      <td class="chips"><span class="chip">Proposal</span></td>
+    </tr>
+  </table>
 
   <footer>
     <a href="https://github.com/kpvarma5899/battery-recycling">kpvarma5899/battery-recycling</a>
