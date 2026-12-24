@@ -434,7 +434,7 @@
   </section>
 
   <footer>
-    <p><a href="index.html">All canvases</a>. Source: <a href="https://github.com/kpvarma5899/battery-recycling/blob/main/canvases/hyderabad-hydromet-salts.canvas.tsx">hyderabad-hydromet-salts.canvas.tsx</a>.</p>
+    <p><a href="index.html">Contents</a></p>
   </footer>
 </main>
 <script>
@@ -585,6 +585,11 @@ paintSalts();
 paintEconomics();
 paintEpr();
 paintMargins();
+const hash = location.hash.replace("#", "");
+if (hash) {
+  const btn = document.querySelector("nav button[data-sheet='" + hash + "']");
+  if (btn) btn.click();
+}
 </script>
 </body>
 </html>
